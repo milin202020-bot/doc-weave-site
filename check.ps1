@@ -24,6 +24,6 @@ foreach ($page in $pages) {
 if ($versions.Count -ne 1) { $faults += "the download links name these versions: $($versions.Keys -join ', ')" }
 if (-not (Test-Path "$root\pricing\index.html") -or (Get-Content "$root\CNAME" -Raw).Trim() -ne 'doc-weave.co.in') { $faults += 'CNAME or pricing/index.html is missing. The app and the domain need them' }
 foreach ($page in $pages | Where-Object { $_.Name -eq 'index.html' }) { $address = 'https://doc-weave.co.in/' + ($page.FullName.Substring($root.Length + 1) -replace '\\', '/' -replace 'index\.html$', ''); if (-not [IO.File]::ReadAllText("$root\sitemap.xml").Contains("<loc>$address</loc>")) { $faults += "sitemap.xml does not list $address" } }
-if ($Online) { foreach ($link in $outside.Keys) { try { $null = Invoke-WebRequest $link -Method Head -UseBasicParsing -TimeoutSec 20 } catch { $code = [int]$_.Exception.Response.StatusCode; if ($code -notin 403, 405, 429) { $faults += "$($outside[$link]) : $link answers $code" } } } }
+if ($Online) { foreach ($link in $outside.Keys) { $code = & curl.exe -sIL -m 25 -o NUL -w '%{http_code}' $link; if ($code -notin '200', '403', '405', '429') { $faults += "$($outside[$link]) : $link answers $code" } } }
 "$($pages.Count) pages, $($outside.Count) outside addresses, version $($versions.Keys -join ', ')"
 if ($faults) { $faults; exit 1 } else { 'Nothing to put right.' }
