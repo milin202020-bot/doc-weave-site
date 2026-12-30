@@ -1,607 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>DocWeave — SOP & Training Document Creator for Windows</title>
-<meta name="description" content="DocWeave turns annotated screenshots into professional SOPs, training manuals, and runbooks in minutes. Export to PDF, Word, PowerPoint, HTML and more — with offline read-aloud narration. Each project is one portable file. Free 15-day trial. No account needed."/>
-<meta name="keywords" content="SOP creator software, training document creator, training manual maker, process documentation software, screenshot to PDF, standard operating procedure software, runbook creator, step-by-step guide maker, annotate screenshots, Windows documentation tool"/>
-<meta property="og:title" content="DocWeave — SOP & Training Document Creator for Windows"/>
-<meta property="og:description" content="Turn annotated screenshots into professional training documents, SOPs, and runbooks. Export to PDF, Word, PowerPoint and more. Free 15-day trial."/>
-<meta property="og:url" content="https://doc-weave.co.in/"/>
-<meta property="og:type" content="website"/>
-<style>
-  :root{
-    --bg:#07090f; --surface:#0d1b2e; --surface2:#16213e;
-    --text:#e6edf6; --muted:#8ba0bd; --border:#1e3050;
-    --primary:#185FA5; --primary-hi:#2479c9; --accent:#EF9F27;
-    --good:#16a34a;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--primary-hi);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-
-  /* ── NAV ── */
-  header{border-bottom:1px solid var(--border);background:rgba(7,9,15,0.92);position:sticky;top:0;backdrop-filter:blur(10px);z-index:20}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text)}
-  .brand .logo{height:30px;width:auto;border-radius:7px}
-  .nav-links a{color:var(--muted);margin-left:22px;font-size:14px}
-  .nav-links a:hover{color:var(--text);text-decoration:none}
-  .nav-links .cta-link{background:var(--primary);color:#fff!important;padding:7px 16px;border-radius:7px;font-weight:700}
-  .nav-links .cta-link:hover{opacity:.9}
-
-  /* ── HERO ── */
-  .hero{text-align:center;padding:88px 0 60px}
-  .hero-eyebrow{display:inline-block;background:rgba(239,159,39,0.12);border:1px solid rgba(239,159,39,0.35);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:22px}
-  .hero h1{font-size:52px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:20px;max-width:780px;margin-left:auto;margin-right:auto}
-  .hero h1 .hl{color:var(--accent)}
-  .hero p{color:var(--muted);font-size:18px;max-width:580px;margin:0 auto 32px;line-height:1.65}
-  .cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
-  .btn{display:inline-block;padding:13px 28px;border-radius:9px;font-weight:700;font-size:15px;transition:all .15s;text-decoration:none!important}
-  .btn:hover{opacity:.9}
-  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 20px rgba(24,95,165,0.35)}
-  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-  .hero-sub{color:var(--muted);font-size:13px;margin-top:6px}
-
-  /* ── FOR WHOM ── */
-  .for-whom{padding:12px 0 60px}
-  .for-whom-label{text-align:center;color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:20px}
-  .personas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-  .persona{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--muted)}
-  .persona span{color:var(--text);font-weight:600}
-
-  /* ── SECTION HEADERS ── */
-  .sec-head{text-align:center;margin-bottom:44px}
-  .sec-head h2{font-size:34px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px}
-  .sec-head p{color:var(--muted);font-size:16px;max-width:540px;margin:0 auto}
-
-  /* ── WORKFLOW ── */
-  .workflow{padding:70px 0}
-  .workflow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
-  .workflow-steps::before{content:"";position:absolute;top:26px;left:calc(12.5% + 14px);right:calc(12.5% + 14px);height:2px;background:linear-gradient(to right,var(--primary),var(--accent));opacity:.4}
-  .ws{text-align:center;padding:0 12px;position:relative}
-  .ws-num{width:52px;height:52px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);color:var(--text);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-  .ws-num.active{background:var(--primary);border-color:var(--primary);box-shadow:0 0 0 4px rgba(24,95,165,0.2)}
-  .ws h4{font-size:15px;font-weight:700;margin-bottom:6px}
-  .ws p{font-size:13px;color:var(--muted);line-height:1.55}
-
-  /* ── FEATURE GRID ── */
-  .features{padding:0 0 70px}
-  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .f{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
-  .f .ic{font-size:26px;margin-bottom:12px}
-  .f h3{font-size:16px;font-weight:700;margin-bottom:8px}
-  .f p{color:var(--muted);font-size:14px;line-height:1.6}
-  .f ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
-  .f ul li{font-size:13px;color:var(--muted);padding-left:16px;position:relative}
-  .f ul li::before{content:"·";position:absolute;left:4px;color:var(--primary-hi)}
-
-  /* ── CONTENT TYPES ── */
-  .content-types{padding:0 0 70px}
-  .ct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .ct{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:10px}
-  .ct-ic{font-size:18px;flex-shrink:0}
-  .ct-name{font-size:13px;font-weight:600;color:var(--text)}
-  .ct-tag{font-size:11px;color:var(--muted)}
-
-  /* ── EXPORTS ── */
-  .exports{padding:0 0 70px}
-  .export-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
-  .ex{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 22px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
-  .ex-ic{font-size:24px}
-  .ex-name{font-size:13px;font-weight:700}
-  .ex-desc{font-size:11px;color:var(--muted);text-align:center}
-
-  /* ── LIVE EXAMPLE ── */
-  .example{padding:0 0 70px}
-  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px;margin:0 auto}
-  .demo-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.35);display:flex;flex-direction:column}
-  .demo-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
-  .demo-bar .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
-  .demo-bar .dot.r{background:#ff5f56}.demo-bar .dot.y{background:#ffbd2e}.demo-bar .dot.g{background:#27c93f}
-  .demo-url{margin-left:10px;font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
-  .demo-body{padding:30px 28px 28px;text-align:center;display:flex;flex-direction:column;flex:1}
-  .demo-ic{font-size:34px;margin-bottom:12px}
-  .demo-body h3{font-size:19px;font-weight:800;margin-bottom:8px}
-  .demo-body p{color:var(--muted);font-size:14px;margin:0 auto 22px;line-height:1.6;flex:1}
-  .demo-body .cta{margin-bottom:0}
-
-  /* ── SECURITY / PRIVACY ── */
-  .trust{padding:0 0 70px}
-  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .tr{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
-  .tr h4{font-size:15px;font-weight:700;margin-bottom:6px}
-  .tr p{font-size:13px;color:var(--muted);line-height:1.6}
-
-  /* ── PRICING CTA ── */
-  .pricing-cta{background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);border:1px solid var(--border);border-radius:20px;padding:56px 40px;text-align:center;margin-bottom:70px}
-  .pricing-cta h2{font-size:32px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px}
-  .pricing-cta p{color:var(--muted);font-size:16px;max-width:480px;margin:0 auto 28px}
-  .early-badge{display:inline-block;background:rgba(239,159,39,0.15);border:1px solid rgba(239,159,39,0.4);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:20px}
-
-  /* ── FOOTER ── */
-  footer{border-top:1px solid var(--border);padding:28px 0 44px;color:var(--muted);font-size:13px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-  /* ── RESPONSIVE ── */
-  @media(max-width:860px){
-    .hero h1{font-size:38px}
-    .feat-grid{grid-template-columns:1fr 1fr}
-    .ct-grid{grid-template-columns:repeat(3,1fr)}
-    .trust-grid{grid-template-columns:1fr 1fr}
-    .demo-grid{grid-template-columns:1fr}
-    .workflow-steps{grid-template-columns:1fr 1fr;gap:24px}
-    .workflow-steps::before{display:none}
-    .ws-num.active{background:var(--primary)}
-  }
-  @media(max-width:580px){
-    .hero h1{font-size:30px}
-    .feat-grid{grid-template-columns:1fr}
-    .ct-grid{grid-template-columns:1fr 1fr}
-    .trust-grid{grid-template-columns:1fr}
-    .workflow-steps{grid-template-columns:1fr}
-    .nav-links .cta-link{display:none}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocWeave: record a process, hand over a finished guide</title>
+<meta name="description" content="DocWeave for Windows turns the clicks of a process into pictures with written steps, and hands them over as a PDF, web page, Word or PowerPoint file in your company design. Free for 15 days, no account.">
+<link rel="canonical" href="https://doc-weave.co.in/">
+<meta property="og:title" content="DocWeave: record a process, hand over a finished guide">
+<meta property="og:description" content="DocWeave for Windows turns the clicks of a process into pictures with written steps, and hands them over as a PDF, web page, Word or PowerPoint file in your company design. Free for 15 days, no account.">
+<meta property="og:url" content="https://doc-weave.co.in/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://doc-weave.co.in/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<!-- ── NAV ── -->
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="index.html"><img src="docweave.png" class="logo" alt="DocWeave logo"/> DocWeave</a>
-    <nav class="nav-links">
-      <a href="index.html#example">Example</a>
-      <a href="pricing/index.html">Pricing</a>
-      <a href="whats-new/index.html">What's New</a>
-      <a href="mailto:support@doc-weave.co.in">Support</a>
-      <!-- EDIT: swap mailto for your public GitHub releases URL -->
-      <a class="cta-link" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v1.5.1/DocWeave-Setup-1.5.1.exe">Download free trial</a>
-    </nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34">DocWeave</a>
+  <a href="guide/">Guide</a>
+  <a href="pricing/">Pricing</a>
+  <a href="whats-new/">What's new</a>
+  <a class="button white" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v2.0.0/DocWeave-Setup-2.0.0.exe">Download</a>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Show people how it is done</h1>
+    <p class="lead">Do the job once with DocWeave recording. Each click becomes a picture with a written step, and the whole thing leaves as a finished guide in your company's design.</p>
+    <div class="acts"><a class="button white" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v2.0.0/DocWeave-Setup-2.0.0.exe">Download for Windows</a><a href="guide/">Read the guide</a></div>
+    <p class="facts">Free for 15 days, with everything in it. No account, no card.<br><span id="downloads" hidden></span></p>
   </div>
-</header>
-
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-eyebrow">Windows Desktop App · Lifetime or Annual · 15-day free trial</div>
-    <h1>Turn annotated screenshots into <span class="hl">polished training documents</span></h1>
-    <p>Capture, annotate, and assemble step-by-step SOPs, runbooks, and training guides — then export to PDF, Word, PowerPoint, HTML, and more in one click.</p>
-    <div class="cta">
-      <!-- EDIT: swap mailto for your public GitHub releases URL -->
-      <a class="btn btn-primary" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v1.5.1/DocWeave-Setup-1.5.1.exe">Download free trial</a>
-      <a class="btn btn-ghost" href="pricing/index.html">See pricing →</a>
-    </div>
-    <div class="hero-sub">Free for 15 days · No card · No account · Windows 10/11</div>
-    <div class="hero-sub" id="download-counter" style="margin-top:8px;font-size:13px;color:#8ba0bd;display:none">⬇️ <strong style="color:#e6edf6" id="download-count-num">0</strong> downloads so far</div>
-
-    <div class="hero-sub" style="margin-top:8px;font-size:12px;color:#5a7a9a">Windows may show a SmartScreen warning — click <strong style="color:#8ba0bd">More info → Run anyway</strong>. The app is safe; code-signing is on our roadmap.</div>
-    <div class="hero-sub" style="margin-top:4px;font-size:12px;color:#5a7a9a">For best results, right-click the installer and select <strong style="color:#8ba0bd">Run as administrator</strong>.</div>
+  <div class="try">
+    <p><i class="dot"></i>Try the recorder: click in this window</p>
+    <div class="window"><img src="images/screens/try-1.webp" width="1280" height="760" alt="An invented ordering program with a list of suppliers"></div>
   </div>
-</section>
+  <ol class="steps" aria-label="Recorded steps">
+    <li class="empty"><p><b>1</b>Your first click appears here, with its sentence.</p></li><li class="empty"></li><li class="empty"></li><li class="empty"></li>
+  </ol>
+</div></div>
 
-<!-- ── FOR WHOM ── -->
-<section class="for-whom">
-  <div class="wrap">
-    <div class="for-whom-label">Built for professionals who document processes</div>
-    <div class="personas">
-      <div class="persona"><span>ERP consultants</span> documenting implementations &amp; go-lives</div>
-      <div class="persona"><span>IT Trainers</span> writing system SOPs</div>
-      <div class="persona"><span>Pharma &amp; QA teams</span> authoring controlled procedures</div>
-      <div class="persona"><span>MSPs &amp; IT consultants</span> delivering client runbooks</div>
-      <div class="persona"><span>L&amp;D professionals</span> building onboarding guides</div>
-      <div class="persona"><span>School &amp; college teachers</span> creating course material</div>
-      <div class="persona"><span>Operations teams</span> standardising workflows</div>
+<section class="soft"><div class="wrap">
+  <h2>One document, ten looks, always your company</h2>
+  <p>Put in your logo once. Every theme takes its colours from it, and you can change the theme at any time without touching a word.</p>
+  <div class="themes">
+    <div class="pick">
+      <button type="button" data-theme="woven" aria-pressed="false"><strong>Woven</strong><span>For most guides. A dark cover, and steps joined by a ribbon.</span></button>
+      <button type="button" data-theme="controlled" aria-pressed="true"><strong>Controlled SOP</strong><span>For audited procedures. Details and signatures on the first page.</span></button>
+      <button type="button" data-theme="training" aria-pressed="false"><strong>Training guide</strong><span>For teaching. Large type, and a closer picture for every step.</span></button>
+      <button type="button" data-theme="work" aria-pressed="false"><strong>Work instruction</strong><span>For the shop floor. One step to a page, readable from a distance.</span></button>
+      <button type="button" data-theme="quick" aria-pressed="false"><strong>Quick reference</strong><span>For keeping at the desk. Two columns, no cover.</span></button>
+      <button type="button" data-theme="manual" aria-pressed="false"><strong>Technical manual</strong><span>For long documents. Numbered headings and pictures.</span></button>
+      <button type="button" data-theme="executive" aria-pressed="false"><strong>Executive</strong><span>For managers. Calm pages, key figures first.</span></button>
+      <button type="button" data-theme="presentation" aria-pressed="false"><strong>Presentation</strong><span>For the screen. Wide pages and full-width pictures.</span></button>
+      <button type="button" data-theme="inksaver" aria-pressed="false"><strong>Ink saver</strong><span>For printing. White pages, and fewer of them.</span></button>
+      <button type="button" data-theme="classic" aria-pressed="false"><strong>Classic</strong><span>The look of DocWeave 1.</span></button>
     </div>
-  </div>
-</section>
-
-<!-- ── WORKFLOW ── -->
-<section class="workflow">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>From screenshot to polished document — fast</h2>
-      <p>DocWeave handles the entire authoring pipeline in one app. No stitching tools together.</p>
-    </div>
-    <div class="workflow-steps">
-      <div class="ws">
-        <div class="ws-num active">1</div>
-        <h4>Capture</h4>
-        <p>Region, window, full-screen, or automatic scroll capture — with a global hotkey that works from any app.</p>
-      </div>
-      <div class="ws">
-        <div class="ws-num active">2</div>
-        <h4>Annotate</h4>
-        <p>Add numbered callouts, arrows, blur, redaction, spotlight, and text boxes directly on each screenshot.</p>
-      </div>
-      <div class="ws">
-        <div class="ws-num active">3</div>
-        <h4>Assemble</h4>
-        <p>Drag-drop your steps, add quizzes, tables, notes, flowcharts, and more — all in one document.</p>
-      </div>
-      <div class="ws">
-        <div class="ws-num active">4</div>
-        <h4>Export</h4>
-        <p>One-click export to PDF, Word, HTML, PowerPoint, Markdown, or ZIP — branded, polished, ready to share.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── ERP / PROCESS DOCUMENTATION ── -->
-<section class="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Built for ERP &amp; business-process documentation</h2>
-      <p>Turn complex system screens into clear SOPs, training guides, runbooks, and go-live handover packs — then export the same document to PDF, Word, PowerPoint, HTML or Markdown.</p>
-    </div>
-    <div class="feat-grid">
-
-      <div class="f">
-        <div class="ic">✍️</div>
-        <h3>Steps that write themselves</h3>
-        <p>Record a process and each capture arrives already described — you correct a draft instead of writing from a blank box.</p>
-        <ul>
-          <li>Reads the control you used: <i>Click "Save"</i>, <i>Enter the value in "Sold-to party"</i></li>
-          <li>Keyboard actions too — <i>Press F4 in "Material"</i>, from the field that had focus</li>
-          <li>Fills in the field name and transaction code from the screen and window title</li>
-          <li>Never invents text: if it cannot read a control, the description stays blank</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">🌐</div>
-        <h3>Translate into any language</h3>
-        <p>Produce the same procedure for every site of a rollout, as a translated copy that leaves your original untouched.</p>
-        <ul>
-          <li>Your screenshots are never sent — text only, and you confirm each time</li>
-          <li>Uses your own Google API key, so translation is billed to your account</li>
-          <li>Transaction codes, code samples and links are never translated</li>
-          <li>Shows the character count and cost before anything is sent</li>
-        </ul>
-      </div>
-
-      <div class="f"><div class="ic">📋</div><h3>ERP SOPs</h3><p>Step-by-step transaction guides built from real system screenshots, with numbered fields and notes.</p></div>
-      <div class="f"><div class="ic">🎓</div><h3>User training</h3><p>Screenshot-based training manuals with quizzes and read-aloud HTML for key users and end users.</p></div>
-      <div class="f"><div class="ic">📓</div><h3>Runbooks</h3><p>Daily, weekly and monthly execution guides assembled from steps, checklists and tables.</p></div>
-      <div class="f"><div class="ic">✅</div><h3>UAT scripts</h3><p>Scenario, expected result and pass/fail tracking using data tables and checklists.</p></div>
-      <div class="f"><div class="ic">🤝</div><h3>Go-live handover</h3><p>A handover block with key contacts, sign-off and go-live date for clean project delivery.</p></div>
-      <div class="f"><div class="ic">🛠️</div><h3>Support guides</h3><p>Issue → cause → resolution documents your helpdesk can follow.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── COMPARISON ── -->
-<section class="workflow">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>The old way vs DocWeave</h2>
-      <p>One app instead of a stack of tools.</p>
-    </div>
-    <table style="width:100%;max-width:840px;margin:0 auto;border-collapse:collapse;font-size:15px">
-      <thead>
-        <tr>
-          <th style="text-align:left;padding:11px 16px;border-bottom:2px solid #d5deea;color:#5a6b82;font-weight:600;width:50%">Traditional method</th>
-          <th style="text-align:left;padding:11px 16px;border-bottom:2px solid #185FA5;color:#185FA5;font-weight:700;width:50%">DocWeave</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td style="padding:11px 16px;border-bottom:1px solid #eef2f7">Screenshot tool + Paint + Word</td><td style="padding:11px 16px;border-bottom:1px solid #eef2f7;font-weight:600">Capture, annotate and export in one app</td></tr>
-        <tr><td style="padding:11px 16px;border-bottom:1px solid #eef2f7">Manual formatting every time</td><td style="padding:11px 16px;border-bottom:1px solid #eef2f7;font-weight:600">Consistent, branded layout</td></tr>
-        <tr><td style="padding:11px 16px;border-bottom:1px solid #eef2f7">Separate slide-deck preparation</td><td style="padding:11px 16px;border-bottom:1px solid #eef2f7;font-weight:600">One-click PowerPoint export</td></tr>
-        <tr><td style="padding:11px 16px;border-bottom:1px solid #eef2f7">Screenshots scattered across folders</td><td style="padding:11px 16px;border-bottom:1px solid #eef2f7;font-weight:600">One portable .docweave file</td></tr>
-        <tr><td style="padding:11px 16px;border-bottom:1px solid #eef2f7">Hiding sensitive data by hand</td><td style="padding:11px 16px;border-bottom:1px solid #eef2f7;font-weight:600">Built-in blur &amp; redaction</td></tr>
-        <tr><td style="padding:11px 16px">Re-typing the same steps</td><td style="padding:11px 16px;font-weight:600">Reusable steps &amp; export profiles</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ── LIVE EXAMPLE ── -->
-<section class="example" id="example">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>See a real document made with DocWeave</h2>
-      <p>This “Getting Started” guide was authored once in DocWeave, then exported to different formats — each tuned to its medium. Open whichever fits how you'd share it.</p>
-    </div>
-    <div class="demo-grid">
-
-      <!-- Interactive HTML -->
-      <div class="demo-card">
-        <div class="demo-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="demo-url">getting-started.html</span>
-        </div>
-        <div class="demo-body">
-          <div class="demo-ic">🌐</div>
-          <h3>Interactive HTML</h3>
-          <p>A clickable, slide-style walkthrough with spotlight callouts and rich content blocks. Works offline in any browser — ideal for on-screen training.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="examples/getting-started-dark.html" target="_blank" rel="noopener">Dark Theme version</a>
-            <a class="btn btn-ghost" href="examples/getting-started-light.html" target="_blank" rel="noopener">Light Theme version</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Print-ready PDF -->
-      <div class="demo-card">
-        <div class="demo-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="demo-url">getting-started.pdf</span>
-        </div>
-        <div class="demo-body">
-          <div class="demo-ic">📄</div>
-          <h3>Print-ready PDF</h3>
-          <p>A paginated, fixed-layout document with a cover page and a clean step-by-step flow — perfect for sharing, printing, or attaching to an email.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="examples/getting-started-dark.pdf" target="_blank" rel="noopener">Dark Theme version</a>
-            <a class="btn btn-ghost" href="examples/getting-started-light.pdf" target="_blank" rel="noopener">Light Theme version</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── FEATURES ── -->
-<section class="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Everything you need to document processes professionally</h2>
-      <p>No plugins, no cloud account, no fragmented toolchain — it's all here.</p>
-    </div>
-    <div class="feat-grid">
-
-      <div class="f">
-        <div class="ic">📷</div>
-        <h3>Advanced screen capture</h3>
-        <p>Capture exactly what you need — region, window, full-screen, or long-page scroll capture.</p>
-        <ul>
-          <li>Global hotkey works from any application</li>
-          <li>Automatic SOP recorder captures steps as you work</li>
-          <li>Crop, resize, and re-capture without leaving DocWeave</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">🎥</div>
-        <h3>Screen recording</h3>
-        <p>Record a process instead of just capturing it — for steps that are easier shown moving than described.</p>
-        <ul>
-          <li>Record a region, a specific window, or the full screen</li>
-          <li>Optional audio narration while you record</li>
-          <li>Embeds as a playable video in HTML export and Present mode</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">✏️</div>
-        <h3>Professional annotation</h3>
-        <p>Mark up screenshots with the precision a technical audience expects.</p>
-        <ul>
-          <li>Numbered callouts, arrows, and highlight boxes</li>
-          <li>"Note" highlights: comment on a field without adding a step</li>
-          <li>Blur &amp; redaction for sensitive information</li>
-          <li>Spotlight overlay to focus attention</li>
-          <li>Non-destructive — original image always preserved</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">🧩</div>
-        <h3>27 content block types</h3>
-        <p>Go beyond screenshots. Build rich, interactive documents with specialised content blocks.</p>
-        <ul>
-          <li>Quizzes, checklists, data tables, tabbed panels</li>
-          <li>Flowcharts, timelines, RACI matrices, TNA tables</li>
-          <li>Video embeds, key takeaways, warnings &amp; notes</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">📤</div>
-        <h3>Multi-format export</h3>
-        <p>One document, many outputs. Every format is self-contained and ready to share.</p>
-        <ul>
-          <li>PDF (print-ready), HTML (interactive, offline)</li>
-          <li>Word .docx, PowerPoint .pptx, Markdown</li>
-          <li>ZIP bundle with all assets</li>
-          <li>Light and dark themes per export</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">🔊</div>
-        <h3>Read-aloud documents</h3>
-        <p>Exported HTML can narrate itself — great for accessibility and hands-free, listen-along training.</p>
-        <ul>
-          <li>Play, pause, and adjust reading speed</li>
-          <li>Follows along slide by slide</li>
-          <li>Works fully offline — no account, no cloud</li>
-          <li>Uses your device's built-in voices</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">📦</div>
-        <h3>One portable file</h3>
-        <p>A project is a single <code>.docweave</code> file — not a folder of loose screenshots to keep together.</p>
-        <ul>
-          <li>Save it anywhere, email it, back it up in one click</li>
-          <li>Everything bundled: text, images and layout</li>
-          <li>Auto-save and crash recovery built in</li>
-          <li>Older projects convert automatically</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">🎨</div>
-        <h3>Custom branding</h3>
-        <p>Every export reflects your organisation — not DocWeave's defaults.</p>
-        <ul>
-          <li>Upload your logo — applied to all exports</li>
-          <li>Custom accent colours and document themes</li>
-          <li>Draft watermarks for in-review documents</li>
-          <li>Export profiles: save one-click settings per client</li>
-        </ul>
-      </div>
-
-      <div class="f">
-        <div class="ic">⚡</div>
-        <h3>Productivity tools</h3>
-        <p>Built for people who document processes at volume — not occasionally.</p>
-        <ul>
-          <li>Step library: reuse common steps across projects</li>
-          <li>Find &amp; replace across the entire document</li>
-          <li>Bulk import images to create steps instantly</li>
-          <li>Inline type-convert: change any content block type</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTENT TYPES ── -->
-<section class="content-types">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>27 content block types in one document</h2>
-      <p>Mix and match any content type in a single SOP or training guide.</p>
-    </div>
-    <div class="ct-grid">
-      <div class="ct"><div class="ct-ic">🖼️</div><div><div class="ct-name">Screen Paste</div><div class="ct-tag">Annotated screenshot</div></div></div>
-      <div class="ct"><div class="ct-ic">❓</div><div><div class="ct-name">Quiz Block</div><div class="ct-tag">Multiple choice</div></div></div>
-      <div class="ct"><div class="ct-ic">✅</div><div><div class="ct-name">Checklist</div><div class="ct-tag">Actionable steps</div></div></div>
-      <div class="ct"><div class="ct-ic">📊</div><div><div class="ct-name">Data Table</div><div class="ct-tag">Structured data</div></div></div>
-      <div class="ct"><div class="ct-ic">🔀</div><div><div class="ct-name">Flowchart</div><div class="ct-tag">Decision trees</div></div></div>
-      <div class="ct"><div class="ct-ic">📅</div><div><div class="ct-name">Timeline</div><div class="ct-tag">Phase-by-phase</div></div></div>
-      <div class="ct"><div class="ct-ic">🎬</div><div><div class="ct-name">Video Embed</div><div class="ct-tag">YouTube / local</div></div></div>
-      <div class="ct"><div class="ct-ic">📑</div><div><div class="ct-name">Tabbed Block</div><div class="ct-tag">Organised sections</div></div></div>
-      <div class="ct"><div class="ct-ic">⚠️</div><div><div class="ct-name">Warning / Note</div><div class="ct-tag">Alerts &amp; callouts</div></div></div>
-      <div class="ct"><div class="ct-ic">💡</div><div><div class="ct-name">Key Takeaways</div><div class="ct-tag">Summary block</div></div></div>
-      <div class="ct"><div class="ct-ic">👥</div><div><div class="ct-name">RACI Matrix</div><div class="ct-tag">Roles &amp; ownership</div></div></div>
-      <div class="ct"><div class="ct-ic">🛠️</div><div><div class="ct-name">Troubleshooting</div><div class="ct-tag">Cause &amp; resolution</div></div></div>
-      <div class="ct"><div class="ct-ic">🧪</div><div><div class="ct-name">UAT Test Case</div><div class="ct-tag">Expected vs actual</div></div></div>
-      <div class="ct"><div class="ct-ic">📝</div><div><div class="ct-name">Rich Text</div><div class="ct-tag">Formatted notes</div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EXPORTS ── -->
-<section class="exports">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Export to whatever format your audience needs</h2>
-      <p>Write once, export anywhere. Every format is standalone — no DocWeave needed to view it.</p>
-    </div>
-    <div class="export-row">
-      <div class="ex"><div class="ex-ic">📄</div><div class="ex-name">PDF</div><div class="ex-desc">Print-ready, bookmarked</div></div>
-      <div class="ex"><div class="ex-ic">🌐</div><div class="ex-name">HTML</div><div class="ex-desc">Interactive, offline</div></div>
-      <div class="ex"><div class="ex-ic">📝</div><div class="ex-name">Word</div><div class="ex-desc">.docx, editable</div></div>
-      <div class="ex"><div class="ex-ic">📊</div><div class="ex-name">PowerPoint</div><div class="ex-desc">.pptx, one step per slide</div></div>
-      <div class="ex"><div class="ex-ic">⬇️</div><div class="ex-name">Markdown</div><div class="ex-desc">Confluence, Notion, GitHub</div></div>
-      <div class="ex"><div class="ex-ic">🗜️</div><div class="ex-name">ZIP</div><div class="ex-desc">All assets bundled</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── TRUST ── -->
-<section class="trust">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Local, private, and under your control</h2>
-      <p>No cloud sync, no account required. Nothing leaves your machine unless you ask it to.</p>
-    </div>
-    <div class="trust-grid">
-      <div class="tr">
-        <h4>🔒 Offline by default</h4>
-        <p>DocWeave runs entirely on your Windows PC. Capturing, editing and exporting need no internet connection at all, and <b>your screenshots never leave your machine</b> under any circumstances. Two features can reach out, and you control both: translation sends <b>text only</b> to Google using your own API key, and does nothing until you add one; and DocWeave checks once whether a newer version exists, which you can switch off in Settings. Nothing else is ever sent.</p>
-      </div>
-      <div class="tr">
-        <h4>🛡️ No account needed</h4>
-        <p>Download, install, and start building immediately. There is no login, no cloud account, and no data collection. The 15-day trial starts on first run.</p>
-      </div>
-      <div class="tr">
-        <h4>💳 Flexible pricing</h4>
-        <p>Choose a one-time lifetime licence (all 1.x updates included) or an affordable annual subscription that covers every future major version. No hidden fees, no feature paywalls.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── PRICING CTA ── -->
-<section class="wrap">
-  <div class="pricing-cta">
-    <div class="early-badge">🎉 Early Adopter Offer — Limited time</div>
-    <h2>Start free. Upgrade when you're convinced.</h2>
-    <p>Download DocWeave and use every feature for 15 days — no card, no account. If it saves you time, pick a plan that fits.</p>
-    <div class="cta">
-      <!-- EDIT: swap mailto for your public GitHub releases URL -->
-      <a class="btn btn-primary" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v1.5.1/DocWeave-Setup-1.5.1.exe">Download free trial</a>
-      <a class="btn btn-ghost" href="pricing/index.html">View pricing →</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap" style="text-align:center;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px">
-    <a href="https://www.producthunt.com/products/docweave?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-docweave" target="_blank" rel="noopener noreferrer">
-      <img alt="DocWeave - Screenshot to polished SOP, training guide, or runbook | Product Hunt"
-           width="250" height="54" loading="lazy"
-           src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1182240&amp;theme=dark&amp;t=1782624718682">
-    </a>
-  </div>
-  <div class="wrap foot">
-    <div>© <span id="yr"></span> DocWeave. All rights reserved.</div>
     <div>
-      <a href="pricing/index.html">Pricing</a> &nbsp;·&nbsp;
-      <a href="mailto:support@doc-weave.co.in">support@doc-weave.co.in</a>
+      <div class="pages"><img class="" src="images/themes/controlled-1.webp" width="900" height="1272" alt="The first page in the theme Controlled SOP" loading="lazy"><img class="" src="images/themes/controlled-2.webp" width="900" height="1272" alt="A page with steps in the theme Controlled SOP" loading="lazy"></div>
+      <p class="samples"><strong>Open what DocWeave made:</strong><a href="samples/controlled-sop.pdf">PDF</a><a href="samples/training-guide.html">Web page</a><a href="samples/controlled-sop.docx">Word</a><a href="samples/presentation.pptx">PowerPoint</a><a href="samples/status-report.pdf">Status report, PDF</a></p>
     </div>
   </div>
-</footer>
-<!-- EDIT: replace G-P18HL3M52P with your GA4 Measurement ID from analytics.google.com -->
+</div></section>
+
+<section><div class="wrap">
+  <h2>From the first click to the finished file</h2>
+  <div class="row"><div><h3>Record it, or bring in what you have</h3><p>Record the whole screen, an area, or only the window you click in. When you stop, you see every picture with its sentence, and keep the ones you want.</p><p>Word, PowerPoint and Markdown files come in too, with their tables, lists and pictures.</p></div><img class="shot" src="images/screens/review.webp" width="1300" height="856" alt="Three recorded pictures, each with the sentence DocWeave wrote for it" loading="lazy"></div>
+  <div class="row"><div><h3>Write beside the finished page</h3><p>Move a numbered box, blur a name, cover up an account number. The finished look stands beside the text and follows as you type.</p><p>There are 27 kinds of block, from checklists and flowcharts to quiz questions, and 20 templates to start from.</p></div><img class="shot" src="images/screens/beside.webp" width="1700" height="1063" alt="The editor, with the finished page beside it" loading="lazy"></div>
+  <div class="row"><div><h3>Hand it over</h3><p>As a PDF, an interactive web page, Word, PowerPoint or Markdown. Readers need nothing from DocWeave to open them.</p><p>The web page can be presented full screen or read aloud, and works without the internet.</p></div><img class="shot" src="images/screens/export.webp" width="1700" height="1063" alt="The export window, with formats and themes" loading="lazy"></div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <h2>What people make with it</h2>
+  <div class="uses">
+    <div><h3>Procedures ready for an audit</h3><ul><li>Document number, version, status and owner on every page</li><li>An approved document stays as it was signed; a change starts the next version</li><li>Signature table, review date, and every earlier version to compare</li></ul></div>
+    <div><h3>Training people can follow</h3><ul><li>A closer picture for each step, and questions in between</li><li>A quiz result with score and pass mark, to print and sign</li><li>Blocks only for some readers, such as buyers or storekeepers</li></ul></div>
+    <div><h3>Software rollouts</h3><ul><li>Screen, menu path, field and expected result for every step</li><li>Test cases with expected and actual results</li><li>After an update, record the process again and compare old and new pictures</li></ul></div>
+    <div><h3>Project papers</h3><ul><li>24 ready blocks, from the project charter to lessons learned</li><li>A risk register that works out its scores, and a budget that adds up</li><li>Templates for the plan, charter, status and closing report</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div><h2>Let Claude write the first draft</h2>
+    <p style="margin-top:16px">If you use Claude Desktop or Claude Code, it can write and change DocWeave documents for you: a status report from a list in Excel, or a procedure from your notes. Through DocWeave it works only in the folders you allow.</p>
+    <p>Everything it writes is marked until a person has checked it, and it cannot approve a document. The connection is off until you switch it on.</p>
+    <p><a href="guide/claude/">How the connection works, and what is sent</a></p></div>
+  <img class="shot" src="images/screens/risk.webp" width="1700" height="1063" alt="A risk register drafted by Claude, with the mark &quot;not checked yet&quot;" loading="lazy">
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <h2>What leaves your PC, and when</h2>
+  <p>DocWeave is a program on your own PC. Recording, writing and exporting need no internet, and there is no DocWeave server that holds your documents.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>If you</th><th>this is sent</th><th>to</th></tr></thead>
+    <tbody>
+      <tr><td>record, write, check the spelling, export</td><td>nothing</td><td></td></tr>
+      <tr><td>translate a document</td><td>its words, not its pictures, after you agree</td><td>Google, with your own key</td></tr>
+      <tr><td>send a document by email</td><td>your message and the files you attach</td><td>your own mail program or mail server</td></tr>
+      <tr><td>switch on the connection to Claude</td><td>the documents Claude reads in the folders you allow, with their pictures</td><td>Anthropic, under your agreement with them</td></tr>
+      <tr><td>switch on the check for new versions</td><td>a question which version is the newest</td><td>GitHub</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:22px"><a href="legal/privacy/">The whole privacy policy</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Before you download</h2>
+  <div class="faq">
+    <details open><summary>What does it need?</summary><p>Windows 10 or 11, 64-bit, and about 300 MB of space. You do not need administrator rights. The download is about 85 MB.</p></details>
+    <details><summary>Windows shows a warning when I start the installer. Why?</summary><p>DocWeave is not signed with a certificate yet, so Windows does not know the publisher. Choose "More info" and then "Run anyway". Download it only from this site.</p></details>
+    <details><summary>What happens after the 15 days?</summary><p>You can go on writing, and open all your documents. Exporting and printing need a licence.</p></details>
+    <details><summary>I have DocWeave 1. Can I change over?</summary><p>Yes. Install version 2 over it. Your documents, templates, logo and licence are kept. A lifetime licence for version 1 includes all 2.x versions at no extra charge. <a href="guide/install/#upgrade">What to know before you do</a>.</p></details>
+    <details><summary>Can my readers change the documents?</summary><p>Word and PowerPoint files can be edited as usual. A PDF or a web page is for reading.</p></details>
+    <details><summary>Is there a version for Mac, or for the browser?</summary><p>No. DocWeave runs on Windows. What it makes can be read on any device.</p></details>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Record your next process instead of describing it</h2>
+  <p style="margin-top:14px">Lifetime licences from $49.99, or $24.99 a year.</p>
+  <div class="acts"><a class="button white" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v2.0.0/DocWeave-Setup-2.0.0.exe">Download for Windows</a><a href="pricing/">See the prices</a></div>
+</div></section>
+</main>
+<footer class="bottom"><div class="wrap">
+  <div><p><strong style="color:#fff">DocWeave 2.0.0</strong><br>For Windows 10 and 11</p><p>Write once, and hand it over as a PDF, a web page, Word or PowerPoint.</p>
+    <p><a href="https://www.producthunt.com/products/docweave" rel="noopener">DocWeave on Product Hunt</a></p></div>
+  <div><h2>Product</h2><ul><li><a href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v2.0.0/DocWeave-Setup-2.0.0.exe">Download</a></li><li><a href="pricing/">Pricing</a></li><li><a href="whats-new/">What's new</a></li></ul></div>
+  <div><h2>Help</h2><ul><li><a href="guide/">Guide</a></li><li><a href="guide/help/">Problems and questions</a></li><li><a href="mailto:support@doc-weave.co.in">support@doc-weave.co.in</a></li></ul></div>
+  <div><h2>Legal</h2><ul><li><a href="legal/privacy/">Privacy</a></li><li><a href="legal/licence/">Licence agreement</a></li><li><a href="legal/terms/">Terms of sale</a></li></ul></div>
+  <p class="last"><span>© 2026 DocWeave</span><span>The company, people and program in the pictures are invented.</span></p>
+</div></footer>
+<script src="assets/site.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P18HL3M52P"></script>
-<script>
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js',new Date());
-  gtag('config','G-P18HL3M52P');
-</script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<!-- Download counter: sums GitHub release-asset download counts (public API, no auth needed) -->
-<script>
-(function(){
-  var CACHE_KEY = 'dw_dl_count', CACHE_TTL = 60 * 60 * 1000; // 1 hour
-  function render(n){
-    var el = document.getElementById('download-counter');
-    var num = document.getElementById('download-count-num');
-    if (!el || !num || !n) return;
-    num.textContent = n.toLocaleString();
-    el.style.display = '';
-  }
-  try {
-    var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && (Date.now() - cached.t) < CACHE_TTL) { render(cached.n); return; }
-  } catch(e){}
-  fetch('https://api.github.com/repos/milin202020-bot/doc-weave-site/releases')
-    .then(function(r){ return r.ok ? r.json() : []; })
-    .then(function(releases){
-      var total = 0;
-      (releases || []).forEach(function(rel){
-        (rel.assets || []).forEach(function(a){
-          if (/DocWeave-Setup/i.test(a.name)) total += (a.download_count || 0);
-        });
-      });
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ n: total, t: Date.now() })); } catch(e){}
-      render(total);
-    })
-    .catch(function(){});
-})();
-</script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-P18HL3M52P');</script>
 </body>
 </html>

@@ -1,46 +1,46 @@
-# doc-weave.co.in — marketing site
+# doc-weave.co.in
 
-Static site for DocWeave. Plain HTML, no build step, no dependencies.
+The website of DocWeave. Plain HTML, one stylesheet, one small script. No build step, nothing to install.
+**A push to `main` is live within a minute.**
 
-```
-index.html          → https://doc-weave.co.in/
-pricing/index.html  → https://doc-weave.co.in/pricing   (the in-app Upgrade button opens this)
-CNAME               → custom-domain file GitHub Pages reads (contains doc-weave.co.in)
-```
+| Folder | What is in it |
+|---|---|
+| `index.html` | Home page, with the recorder to try |
+| `pricing/` | Prices. The app's button "Buy a licence" opens this address, so it must not move |
+| `whats-new/` | Release notes, newest first, older ones folded |
+| `guide/` | The user guide, ten pages |
+| `legal/` | Privacy, licence agreement, terms: the same words as in the app, plus a part about this website |
+| `samples/` | Documents made with DocWeave for an invented company |
+| `images/` | `screens/` from the app, `themes/` from its PDF files, `share.png` for links on social media |
+| `assets/` | `site.css`, `site.js`, `logo.png` |
+| `examples/` | Old addresses, forwarded to the new sample |
+| `check.ps1` | Checks the site before a push |
 
-## Deploy via GitHub Pages (free)
+## Change something
 
-1. **Create a new public repo** on GitHub, e.g. `doc-weave-site`.
-2. **Push these files** to it:
-   ```bash
-   cd "doc-weave-site"
-   git init
-   git add .
-   git commit -m "DocWeave marketing site: landing + pricing"
-   git branch -M main
-   git remote add origin https://github.com/<your-user>/doc-weave-site.git
-   git push -u origin main
-   ```
-3. **Enable Pages:** repo → Settings → Pages → Source = `Deploy from a branch`, Branch = `main` / `/ (root)` → Save.
-4. **Custom domain:** still on the Pages screen, set Custom domain = `doc-weave.co.in` (the CNAME file already declares it). Tick **Enforce HTTPS** once it's available.
+1. Work on a branch. Open the page from the disk to look at it, in a narrow window too.
+2. Run `.\check.ps1`. It finds dead links, pictures without a description, emoji, and download links that do not
+   all name the same version. `.\check.ps1 -Online` also asks the outside addresses.
+3. Merge into `main` and push.
 
-## DNS at GoDaddy (domain stays registered with GoDaddy)
+The head, the menu and the foot are the same words in every page. To change them, replace them in all pages at once.
 
-In GoDaddy → your domain → DNS, add:
+## A new release of DocWeave
 
-| Type  | Name | Value                | Notes |
-|-------|------|----------------------|-------|
-| A     | @    | 185.199.108.153      | GitHub Pages |
-| A     | @    | 185.199.109.153      | GitHub Pages |
-| A     | @    | 185.199.110.153      | GitHub Pages |
-| A     | @    | 185.199.111.153      | GitHub Pages |
-| CNAME | www  | <your-user>.github.io | www → Pages |
+1. Publish the GitHub release here: tag `vX.Y.Z`, file `DocWeave-Setup-X.Y.Z.exe`. The app looks at the newest release
+   of this repository to tell people about a new version.
+2. Replace the version in every page: the download address and the foot. `check.ps1` fails if one is left.
+3. `whats-new/`: add the release on top, fold the one before.
+4. `guide/`: change what the release changed. New pictures: invented data only.
+5. If a legal text changed in the app, change it in `legal/` too.
+6. Run `check.ps1`, push, download the installer from the live page and compare it with the file you built.
 
-Delete any conflicting GoDaddy "Parked"/forwarding A-records on `@` first.
-DNS can take 15 min–2 h to propagate. Then `https://doc-weave.co.in/pricing` is live.
+## Go back
 
-## Editing
+The state before version 2 has the tag `site-1.5.1`. To put it back: `git revert` the merge, or
+`git checkout site-1.5.1 -- .`, commit, push. The installers of all older versions are still under Releases.
 
-- **Prices:** open `pricing/index.html`, search for `EDIT PRICE`. Change currency/numbers only.
-- **Download button:** `index.html`, search for `EDIT` — point it at your public GitHub release once the app repo/release is public (currently a mailto).
-- **Buy buttons:** currently `mailto:support@doc-weave.co.in`. Swap for Gumroad / Lemon Squeezy checkout links when your store is live.
+## Domain
+
+GoDaddy holds the domain. `A` records of `@` point to GitHub Pages (185.199.108.153 to 185.199.111.153), `www` is a
+`CNAME` to `milin202020-bot.github.io`. The file `CNAME` here names the domain; without it every link breaks.
