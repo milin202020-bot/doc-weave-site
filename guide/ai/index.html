@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI programs - DocWeave guide</title>
+<meta name="description" content="How to connect Claude, Codex, Antigravity or another AI program to DocWeave, what it can do, what is sent, and how you check its work.">
+<link rel="canonical" href="https://doc-weave.co.in/guide/ai/">
+<meta property="og:title" content="AI programs - DocWeave guide">
+<meta property="og:description" content="How to connect Claude, Codex, Antigravity or another AI program to DocWeave, what it can do, what is sent, and how you check its work.">
+<meta property="og:url" content="https://doc-weave.co.in/guide/ai/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://doc-weave.co.in/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="34" height="34">DocWeave</a>
+  <a href="../../guide/" aria-current="page">Guide</a>
+  <a href="../../pricing/">Pricing</a>
+  <a href="../../whats-new/">What's new</a>
+  <a class="button white" href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v2.0.0/DocWeave-Setup-2.0.0.exe">Download</a>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+  <nav aria-label="Guide"><ol>
+    <li><a href="../../guide/">Start here</a></li>
+    <li><a href="../../guide/install/">Install, upgrade, remove</a></li>
+    <li><a href="../../guide/record/">Record and picture</a></li>
+    <li><a href="../../guide/write/">Write and arrange</a></li>
+    <li><a href="../../guide/look/">Design and export</a></li>
+    <li><a href="../../guide/control/">Versions and approval</a></li>
+    <li><a href="../../guide/projects/">Project papers</a></li>
+    <li><a href="../../guide/ai/" aria-current=page>AI programs</a></li>
+    <li><a href="../../guide/settings/">Settings, files and licence</a></li>
+    <li><a href="../../guide/help/">Problems and questions</a></li>
+  </ol></nav>
+  <article class="text">
+<h1>AI programs</h1>
+<p class="lead">An AI program can write the first draft in DocWeave. You decide where it may work, and you check what it wrote.</p>
+<p class="onpage"><a href="#need">What you need</a> <a href="#connect">Switch it on</a> <a href="#ask">What you can ask</a> <a href="#check">Check what it wrote</a> <a href="#sent">What is sent, and what is not</a> <a href="#off">Switch it off</a></p>
+<h2 id="need">What you need</h2>
+<p>An AI program on the same PC that can use a local MCP server, and your own account for it. MCP is a common standard for connecting programs to AI. These have it:</p>
+<div class="scroll"><table><thead><tr><th>Program</th><th>From</th><th>How it is connected</th></tr></thead><tbody>
+<tr><td>Claude Desktop</td><td>Anthropic</td><td>With a file DocWeave makes</td></tr><tr><td>Claude Code</td><td>Anthropic</td><td>With one command</td></tr><tr><td>Codex</td><td>OpenAI</td><td>With one command</td></tr><tr><td>Antigravity</td><td>Google</td><td>In its settings file</td></tr><tr><td>Cursor, VS Code and others</td><td></td><td>In their settings</td></tr></tbody></table></div>
+<p>An AI that runs only in a web browser or on a phone cannot reach DocWeave. DocWeave is not made by any of these companies. We tested the connection with Claude Code; the others use the same standard. If yours does not connect, <a href="mailto:support@doc-weave.co.in">tell us</a>.</p>
+<h2 id="connect">Switch it on</h2>
+<ol><li>Choose <strong>AI</strong> above the document, or <strong>Connect an AI</strong> on the home page.</li><li>Tick <strong>Let an AI program work with my documents</strong>, and choose <strong>Add a folder</strong> for each folder it may use.</li><li>Open the name of your program in the same window, and follow it:</li></ol>
+<figure class=""><img class="" src="../../images/screens/ai.webp" width="1700" height="1063" alt="The window &quot;Connect an AI program&quot;, with the command for Codex open" loading="lazy"></figure>
+<h3>Claude Desktop</h3><p>Choose <strong>Make the extension file</strong>. In Claude open Settings, Extensions, Advanced settings, choose Install extension, and pick that file.</p>
+<h3>Claude Code and Codex</h3><p>Copy the command and run it once in a terminal.</p>
+<h3>Antigravity</h3><p>Open Settings, Customizations, and find MCP Servers. Open its settings file, <code>mcp_config.json</code>, and put in the text DocWeave shows. If the file already names other servers, add only the part <code>docweave</code> to them. In some versions of Antigravity the file is under Manage MCP Servers, View raw config.</p>
+<h3>Cursor, VS Code and others</h3><p>Add a local MCP server. Either put in the same text, or give the command and its one argument, <code>--mcp</code>, separately.</p>
+<h2 id="ask">What you can ask</h2>
+<ul><li>"Make a status report in DocWeave from this list."</li><li>"Write a procedure from these notes, with a checklist at the end."</li><li>"Which of my DocWeave documents mention the bank check?"</li><li>"Bring this Word file into DocWeave and add three quiz questions."</li><li>"Export it as a PDF."</li></ul>
+<h2 id="check">Check what it wrote</h2>
+<figure class=""><img class="" src="../../images/screens/status.webp" width="1700" height="1063" alt="A document with the line &quot;6 blocks were drafted by Claude and need your eye&quot;" loading="lazy"></figure>
+<p>Every block it writes says who drafted it, until you choose <strong>I have checked it</strong>. The program gives its own name; click the name to change it. Look at figures and names above all. Exported files do not carry the mark, and DocWeave tells you before an export if something is not checked yet.</p>
+<p>If a document is open while the program changes it, DocWeave asks whether to load the new state. The state before is under <strong>Document</strong>, <strong>Earlier versions</strong>.</p>
+<h2 id="sent">What is sent, and what is not</h2>
+<ul><li>What the program reads, with its pictures, is sent to the company behind it, such as Anthropic, OpenAI or Google, under your own agreement with them.</li><li>Through DocWeave, it works only in the folders you allowed.</li><li>DocWeave does not give it comments, project records, or what lies under a cover-up.</li><li>Through DocWeave it cannot approve a document, delete a file, or send anything.</li></ul>
+<div class="note stop"><p>Many of these programs can also open files on your PC by themselves. A DocWeave file then shows everything in it. What they may do is set in that program, not in DocWeave.</p></div>
+<p>Exporting through an AI program needs the same licence as exporting yourself.</p>
+<h2 id="off">Switch it off</h2><p>Take the tick away in the same window. No program can then use DocWeave, at once.</p>
+<p class="turn"><a href="../../guide/projects/">Back: Project papers</a><a href="../../guide/settings/">Next: Settings, files and licence</a></p>
+  </article>
+</div>
+</main>
+<footer class="bottom"><div class="wrap">
+  <div><p><strong style="color:#fff">DocWeave 2.0.0</strong><br>For Windows 10 and 11</p><p>Write once, and hand it over as a PDF, a web page, Word or PowerPoint.</p>
+    <p><a href="https://www.producthunt.com/products/docweave" rel="noopener">DocWeave on Product Hunt</a></p></div>
+  <div><h2>Product</h2><ul><li><a href="https://github.com/milin202020-bot/doc-weave-site/releases/download/v2.0.0/DocWeave-Setup-2.0.0.exe">Download</a></li><li><a href="../../pricing/">Pricing</a></li><li><a href="../../whats-new/">What's new</a></li></ul></div>
+  <div><h2>Help</h2><ul><li><a href="../../guide/">Guide</a></li><li><a href="../../guide/help/">Problems and questions</a></li><li><a href="mailto:support@doc-weave.co.in">support@doc-weave.co.in</a></li></ul></div>
+  <div><h2>Legal</h2><ul><li><a href="../../legal/privacy/">Privacy</a></li><li><a href="../../legal/licence/">Licence agreement</a></li><li><a href="../../legal/terms/">Terms of sale</a></li></ul></div>
+  <p class="last"><span>© 2026 DocWeave</span><span>The company, people and program in the pictures are invented.</span></p>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P18HL3M52P"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-P18HL3M52P');</script>
+</body>
+</html>
