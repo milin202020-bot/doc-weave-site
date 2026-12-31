@@ -8,7 +8,7 @@ The website of DocWeave. Plain HTML, one stylesheet, one small script. No build 
 | `index.html` | Home page, with the recorder to try |
 | `pricing/` | Prices. The app's button "Buy a licence" opens this address, so it must not move |
 | `whats-new/` | Release notes, newest first, older ones folded |
-| `guide/` | The user guide, ten pages |
+| `guide/` | The user guide. **Made, not written here:** DocWeave exports it from the guide document in the program's repository. `assets/guide.css` joins it to the site |
 | `legal/` | Privacy, licence agreement, terms: the same words as in the app, plus a part about this website |
 | `samples/` | Documents made with DocWeave for an invented company |
 | `images/` | `screens/` from the app, `themes/` from its PDF files, `share.png` for links on social media |
@@ -31,7 +31,7 @@ The head, the menu and the foot are the same words in every page. To change them
    of this repository to tell people about a new version.
 2. Replace the version in every page: the download address and the foot. `check.ps1` fails if one is left.
 3. `whats-new/`: add the release on top, fold the one before.
-4. `guide/`: change what the release changed. New pictures: invented data only.
+4. `guide/`: change the guide document in the program's repository, then run its `tools\build-guide.ps1 -Site <this folder>`. Never edit the pages here: the next build replaces them.
 5. If a legal text changed in the app, change it in `legal/` too.
 6. Run `check.ps1`, push, download the installer from the live page and compare it with the file you built.
 

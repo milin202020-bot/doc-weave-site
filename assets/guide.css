@@ -1,0 +1,7 @@
+/* The user guide is made by DocWeave itself (tools\build-guide.ps1 in the program's repository). This only joins it to the website. */
+.site-name img { width: 34px; height: 34px; }
+.shop { display: flex; align-items: center; gap: 22px; font-size: 15.5px; } .shop a { color: var(--ink); text-decoration: none; white-space: nowrap; } .shop a:hover { text-decoration: underline; }
+.shop .get, .files .get { background: var(--brand); color: #fff; padding: 9px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.site .search { width: min(340px, 34vw); }
+.files { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 1rem !important; } .files span { flex-basis: 100%; font-size: .92em; }
+@media (max-width: 1100px) { .shop a:not(.get) { display: none; } } @media (max-width: 900px) { .shop { margin-inline-start: auto; } }
