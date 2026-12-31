@@ -24,6 +24,7 @@ foreach ($page in $pages) {
 if ($versions.Count -ne 1) { $faults += "the download links name these versions: $($versions.Keys -join ', ')" }
 if (-not (Test-Path "$root\pricing\index.html") -or (Get-Content "$root\CNAME" -Raw).Trim() -ne 'doc-weave.co.in') { $faults += 'CNAME or pricing/index.html is missing. The app and the domain need them' }
 foreach ($page in $pages | Where-Object { $_.Name -eq 'index.html' }) { $address = 'https://doc-weave.co.in/' + ($page.FullName.Substring($root.Length + 1) -replace '\\', '/' -replace 'index\.html$', ''); if (-not [IO.File]::ReadAllText("$root\sitemap.xml").Contains("<loc>$address</loc>")) { $faults += "sitemap.xml does not list $address" } }
+& powershell -NoProfile -ExecutionPolicy Bypass -File "$root\..\Document_creator\tools\check-names.ps1" -Folder $root -Skip CLAUDE.md; if ($LASTEXITCODE -ne 0) { $faults += 'a name that must not be public was found, or they could not be checked' }
 if ($Online) { foreach ($link in $outside.Keys) { $code = & curl.exe -sIL -m 25 -o NUL -w '%{http_code}' $link; if ($code -notin '200', '403', '405', '429') { $faults += "$($outside[$link]) : $link answers $code" } } }
 "$($pages.Count) pages, $($outside.Count) outside addresses, version $($versions.Keys -join ', ')"
 if ($faults) { $faults; exit 1 } else { 'Nothing to put right.' }
