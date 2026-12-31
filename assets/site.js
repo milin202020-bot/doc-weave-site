@@ -63,8 +63,8 @@ all('.pick button').forEach(button => button.onclick = () => {
 });
 
 // ── lifetime or yearly ───────────────────────────────────────────────────
-all('.bill button').forEach(button => button.onclick = () => {
-  all('.bill button').forEach(b => b.setAttribute('aria-pressed', b === button));
+all('[data-pay]').forEach(button => button.onclick = () => {
+  all('[data-pay]').forEach(b => b.setAttribute('aria-pressed', b === button));
   document.body.classList.toggle('annual', button.dataset.pay === 'year');
 });
 
@@ -82,3 +82,10 @@ if (count) (async () => {
     if (kept.n) { count.textContent = `Downloaded ${kept.n.toLocaleString('en-GB')} times`; count.hidden = false; }
   } catch { /* offline, or GitHub is busy */ }
 })();
+
+// ── rupees or dollars ────────────────────────────────────────────────────
+// India pays in rupees with Razorpay, everybody else in dollars. The clock of the visitor's PC says which to show first;
+// nothing is asked of any server, and the buttons on the price page change it.
+const money = kind => { document.body.classList.toggle('rupees', kind === 'inr'); all('[data-money]').forEach(b => b.setAttribute('aria-pressed', b.dataset.money === kind)); };
+money(/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'inr' : 'usd');
+all('[data-money]').forEach(b => b.addEventListener('click', () => money(b.dataset.money)));
