@@ -26,7 +26,7 @@
 </div></header>
 <main id="main">
 <div class="wrap" style="padding-top:50px;padding-bottom:90px"><article class="text"><h1>DocWeave — Privacy Policy</h1>
-<p><strong>Last updated: 2026-12-30</strong></p>
+<p><strong>Last updated: 2026-12-31</strong></p>
 <p>This Privacy Policy explains what information the DocWeave desktop application ("Software", "We", "Us") collects, how it is used, and the choices You have.</p>
 <h2>Summary (plain English)</h2>
 <p>DocWeave is a <strong>local desktop application</strong>. Your documents, screenshots, and exported files stay on Your computer. We do <strong>not</strong> run a server that collects Your content. The only data that leaves Your machine does so because You explicitly chose an action that requires it (e.g. sending an email, translating a document, or connecting an AI program). The Software asks whether a newer version exists only if You switch that on in Settings.</p>
@@ -35,13 +35,15 @@
 <ul>
 <li><strong>Your projects</strong> — screenshots, annotations, text, and all content in your <code>.docweave</code> files.</li>
 <li><strong>Exported documents</strong> — the PDF/HTML/Word/PowerPoint/Markdown/ZIP files You generate.</li>
+<li><strong>Your company design</strong> — read from the file You choose. A document file carries the design (logo, colours, fonts, company name) with it, so whoever You give the file to receives the design as well.</li>
+<li><strong>Finding private data in pictures</strong> — uses the text recognition of Windows on Your computer.</li>
 <li><strong>Application settings</strong> — stored in <code>%APPDATA%\DocWeave\</code>.</li>
 <li><strong>Earlier versions of Your documents</strong> — kept in <code>%LOCALAPPDATA%\DocWeave\history\</code> each time You save, until You delete them. An earlier version may show something You covered up later.</li>
 <li><strong>Diagnostic logs and crash reports</strong> — written to <code>%APPDATA%\DocWeave\</code>. These contain technical events (errors, timings) to help You and Us troubleshoot. They remain on Your machine; the Software never sends them. You may choose to send them to support Yourself.</li>
 </ul>
 <h2>2. Information that leaves Your device (only when You act)</h2>
 <ul>
-<li><strong>Licence activation</strong> — when You activate a licence key, the Software computes a Machine ID (a one-way hash of hardware identifiers) used to lock the key to Your machine. Activation is validated locally; no personal data is transmitted by the activation process itself.</li>
+<li><strong>Licence activation</strong> — when You activate a licence key, the Software computes a Machine ID (a one-way hash of the identifier of Your Windows installation) used to lock the key to Your machine. Activation is validated locally; no personal data is transmitted by the activation process itself.</li>
 <li><strong>Update checks</strong> — off until You switch them on in Settings. The Software then asks the update host (GitHub) when it starts which version is the newest. This request carries the current app version and standard network metadata (e.g. IP address, as with any web request). It does <strong>not</strong> include Your content.</li>
 <li><strong>Email</strong> — if You send a document by email, the message opens in Your own mail program, or is sent through the mail server <strong>You</strong> configure, under Your own credentials. We do not relay or store it.</li>
 <li><strong>Translation</strong> — if You translate a document, its text is sent to Google's translation service with Your own API key, after You confirm. Pictures are not sent. Google's terms and privacy policy apply to that text.</li>
