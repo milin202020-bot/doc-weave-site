@@ -1,19 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://doc-weave.co.in/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://doc-weave.co.in/pricing/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://doc-weave.co.in/whats-new/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/ai/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/control/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/help/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/install/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/look/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/projects/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/record/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/settings/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://doc-weave.co.in/guide/write/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://doc-weave.co.in/legal/licence/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://doc-weave.co.in/legal/privacy/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://doc-weave.co.in/legal/terms/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/alerts-cards-and-columns.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/all-kinds-of-block.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/approve-a-document.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/bring-in-a-file.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/charts-and-key-figures.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/choose-a-theme-and-preview.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/code-samples.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/comments-and-blocks-for-some-readers.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/connect-an-ai-program.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/cover-up-private-data.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/diagrams-for-technical-documents.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/document-details.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/earlier-versions-and-comparing.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/export.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/file-formats.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/fill-documents-from-other-programs.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/film-the-screen.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/find-things-again.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/flowcharts.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/glossary.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/good-practice.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/help-and-support.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/install-docweave.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/keep-a-document-up-to-date.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/keep-your-documents-safe.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/keyboard-shortcuts.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/lists-and-dates.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/mark-a-picture.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/print-and-send-by-email.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/problems-and-what-to-do.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/project-papers.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/project-plan-and-man-days.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/project-records-and-clients.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/publish-as-a-website.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/questions-and-answers.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/questions-and-exercises.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/record-a-process.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/responsibilities-tests-and-handover.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/screenshots-and-other-pictures.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/settings.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/set-up-your-company-once.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/start-from-a-ready-document.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/steps-in-detail.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tables.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/the-editor-at-a-glance.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/the-home-page.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/translate-a-document.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tutorial-a-guide-for-a-program.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tutorial-a-large-manual-as-a-website.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tutorial-a-procedure.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tutorial-a-training-manual.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tutorial-minutes-in-five-minutes.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/tutorial-technical-documentation.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/update-pictures-after-a-change.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/what-docweave-cannot-do.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/what-docweave-does.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/what-readers-can-do-in-the-web-page.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/work-with-an-ai-program.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/work-with-blocks.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/write-text.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/your-company-design.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/your-first-document-in-ten-minutes.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://doc-weave.co.in/guide/your-licence.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>
